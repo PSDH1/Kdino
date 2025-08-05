@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه کدینو</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'B Koodak', sans-serif;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <img src="https://sdmntprukwest.oaiusercontent.com/files/00000000-3cc4-6243-bce4-2e4f509b323c/raw?se=2025-08-04T19%3A36%3A13Z&sp=r&sv=2024-08-04&sr=b&scid=dec371a3-ab8b-516d-aeb3-ef9f0d79c887&skoid=82a3371f-2f6c-4f81-8a78-2701b362559b&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-08-04T12%3A48%3A38Z&ske=2025-08-05T12%3A48%3A38Z&sks=b&skv=2024-08-04&sig=FvaLOmO0SmbV4GCW1ZnA48YwBjQfS2jdUGqjV8%2BzsXI%3D" alt="لوگو" class="h-10 w-10 rounded-full">
+                <h1 class="text-xl font-bold">فروشگاه کدینو</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6 space-x-reverse">
+                <a href="#" id="home-link" class="hover:text-blue-200 font-medium">صفحه اصلی</a>
+                <a href="#" id="products-link" class="hover:text-blue-200 font-medium">محصولات</a>
+                <a href="#" id="admin-link" class="hover:text-blue-200 font-medium">پنل مدیریت</a>
+            </nav>
+            <button class="md:hidden text-xl" id="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-blue-700" id="mobile-menu">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#" id="home-link-mobile" class="hover:text-blue-200 font-medium py-2">صفحه اصلی</a>
+                <a href="#" id="products-link-mobile" class="hover:text-blue-200 font-medium py-2">محصولات</a>
+                <a href="#" id="admin-link-mobile" class="hover:text-blue-200 font-medium py-2">پنل مدیریت</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Sections -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Home Section -->
+        <section id="home-section" class="fade-in">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-blue-600 mb-4">به فروشگاه کدینو خوش آمدید</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    این سایت برای فروش محصولات کدنویسی‌شده طراحی شده است و تمرکز آن بر فروش قالب‌های HTML می‌باشد. ما با ارائه محصولات با کیفیت و پشتیبانی حرفه‌ای، تجربه‌ای عالی از خرید آنلاین را برای شما فراهم می‌کنیم.
+                </p>
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                        <i class="fas fa-code text-blue-500 text-3xl mb-2"></i>
+                        <h3 class="font-bold text-lg text-blue-700">قالب های HTML</h3>
+                        <p class="text-gray-600 mt-2">قالب های واکنشگرا و مدرن برای پروژه های شما</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg border border-green-100">
+                        <i class="fab fa-windows text-green-500 text-3xl mb-2"></i>
+                        <h3 class="font-bold text-lg text-green-700">برنامه های ویندوز</h3>
+                        <p class="text-gray-600 mt-2">برنامه های کاربردی برای سیستم عامل ویندوز</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-lg border border-purple-100">
+                        <i class="fab fa-android text-purple-500 text-3xl mb-2"></i>
+                        <h3 class="font-bold text-lg text-purple-700">برنامه های اندروید</h3>
+                        <p class="text-gray-600 mt-2">برنامه های موبایل برای دستگاه های اندرویدی</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products-section" class="hidden fade-in">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-blue-600 mb-6">محصولات</h2>
+                
+                <!-- Search Filters -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <div>
+                        <label for="product-type" class="block text-gray-700 font-medium mb-2">نوع محصول</label>
+                        <select id="product-type" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">همه محصولات</option>
+                            <option value="template">قالب</option>
+                            <option value="windows">برنامه ویندوز</option>
+                            <option value="android">برنامه اندروید</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="product-category" class="block text-gray-700 font-medium mb-2">دسته بندی</label>
+                        <select id="product-category" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" disabled>
+                            <option value="">ابتدا نوع محصول را انتخاب کنید</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="products-grid">
+                    <!-- Products will be loaded here dynamically -->
+                    <div class="col-span-full text-center py-8">
+                        <i class="fas fa-spinner fa-spin text-4xl text-blue-500 mb-3"></i>
+                        <p class="text-gray-500">در حال دریافت محصولات...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel Section -->
+        <section id="admin-section" class="hidden fade-in">
+            <!-- Login Form -->
+            <div id="admin-login" class="max-w-md mx-auto bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-blue-600 mb-6 text-center">ورود به پنل مدیریت</h2>
+                <form id="login-form">
+                    <div class="mb-4">
+                        <label for="username" class="block text-gray-700 font-medium mb-2">نام کاربری</label>
+                        <input type="text" id="username" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="password" class="block text-gray-700 font-medium mb-2">رمز عبور</label>
+                        <input type="password" id="password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200">ورود</button>
+                </form>
+            </div>
+            
+            <!-- Admin Dashboard (hidden by default) -->
+            <div id="admin-dashboard" class="hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-blue-600">پنل مدیریت</h2>
+                    <button id="logout-btn" class="bg-red-500 text-white py-1 px-3 rounded-lg hover:bg-red-600 transition duration-200">خروج</button>
+                </div>
+                
+                <!-- Admin Tabs -->
+                <div class="mb-6 border-b border-gray-200">
+                    <div class="flex space-x-8 space-x-reverse">
+                        <button id="add-product-tab" class="py-2 px-4 font-medium text-blue-600 border-b-2 border-blue-600">افزودن محصول</button>
+                        <button id="delete-product-tab" class="py-2 px-4 font-medium text-gray-500 hover:text-gray-700">حذف محصول</button>
+                    </div>
+                </div>
+                
+                <!-- Add Product Form -->
+                <div id="add-product-form" class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">افزودن محصول جدید</h3>
+                    <form id="new-product-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="admin-product-name" class="block text-gray-700 font-medium mb-2">نام کالا</label>
+                                <input type="text" id="admin-product-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label for="admin-product-type" class="block text-gray-700 font-medium mb-2">نوع کالا</label>
+                                <select id="admin-product-type" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                    <option value="">انتخاب کنید</option>
+                                    <option value="template">قالب</option>
+                                    <option value="windows">برنامه ویندوز</option>
+                                    <option value="android">برنامه اندروید</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="admin-product-category" class="block text-gray-700 font-medium mb-2">دسته بندی</label>
+                                <select id="admin-product-category" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" disabled required>
+                                    <option value="">ابتدا نوع محصول را انتخاب کنید</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="admin-product-image" class="block text-gray-700 font-medium mb-2">لینک تصویر محصول</label>
+                                <input type="url" id="admin-product-image" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label for="admin-product-description" class="block text-gray-700 font-medium mb-2">توضیحات محصول</label>
+                            <textarea id="admin-product-description" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+                        </div>
+                        <div class="mt-4">
+                            <label for="admin-product-link" class="block text-gray-700 font-medium mb-2">لینک خرید محصول</label>
+                            <input type="url" id="admin-product-link" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        </div>
+                        <div class="mt-6">
+                            <button type="submit" class="bg-blue-600 text-white py-2 px-6 rounded-lg hover:bg-blue-700 transition duration-200">ذخیره محصول</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Delete Product Form -->
+                <div id="delete-product-form" class="hidden bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">حذف محصول</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label for="delete-product-type" class="block text-gray-700 font-medium mb-2">نوع محصول</label>
+                            <select id="delete-product-type" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">همه محصولات</option>
+                                <option value="template">قالب</option>
+                                <option value="windows">برنامه ویندوز</option>
+                                <option value="android">برنامه اندروید</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="delete-product-category" class="block text-gray-700 font-medium mb-2">دسته بندی</label>
+                            <select id="delete-product-category" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" disabled>
+                                <option value="">ابتدا نوع محصول را انتخاب کنید</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-medium text-gray-700 mb-3">محصولات یافت شده:</h4>
+                        <div id="delete-products-list" class="space-y-3">
+                            <!-- Products to delete will be loaded here -->
+                            <p class="text-gray-500 text-center py-4">هیچ محصولی برای نمایش وجود ندارد</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 id="modal-product-name" class="text-xl font-bold text-gray-800"></h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <img id="modal-product-image" src="" alt="تصویر محصول" class="w-full h-auto rounded-lg">
+                    </div>
+                    <div>
+                        <div class="mb-4">
+                            <h4 class="font-medium text-gray-700 mb-1">نوع محصول:</h4>
+                            <p id="modal-product-type" class="text-gray-600"></p>
+                        </div>
+                        <div class="mb-4">
+                            <h4 class="font-medium text-gray-700 mb-1">دسته بندی:</h4>
+                            <p id="modal-product-category" class="text-gray-600"></p>
+                        </div>
+                        <div class="mb-4">
+                            <h4 class="font-medium text-gray-700 mb-1">توضیحات:</h4>
+                            <p id="modal-product-description" class="text-gray-600"></p>
+                        </div>
+                        <a id="modal-product-link" href="#" target="_blank" class="inline-block bg-green-600 text-white py-2 px-6 rounded-lg hover:bg-green-700 transition duration-200 mt-4">
+                            خرید محصول
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4">درباره ما</h3>
+                    <p class="text-gray-300">
+                        فروشگاه کدینو با هدف ارائه بهترین محصولات برنامه نویسی و قالب های وب سایت فعالیت می کند. ما به کیفیت و پشتیبانی محصولات خود افتخار می کنیم.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">لینک های مفید</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">صفحه اصلی</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">محصولات</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">تماس با ما</a></li>
+                        <li><a href="https://chatgpt.com" class="text-gray-300 hover:text-white">سوالات متداول</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">تماس با ما</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope ml-2"></i>
+                            <span>ma.mirbaluch.59@gmail.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone ml-2"></i>
+                            <span>09151406183</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt ml-2"></i>
+                            <span>استان سیستان و بلوچستان شهرستان خاش خیابان امام خمینی امام خمینی 58 </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>© ۱۴۰۲ تمام حقوق برای فروشگاه کدینو محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // API Base URL
+        const API_BASE_URL = 'http://localhost:3000/api';
+        
+        // DOM Elements
+        const homeLink = document.getElementById('home-link');
+        const productsLink = document.getElementById('products-link');
+        const adminLink = document.getElementById('admin-link');
+        const homeLinkMobile = document.getElementById('home-link-mobile');
+        const productsLinkMobile = document.getElementById('products-link-mobile');
+        const adminLinkMobile = document.getElementById('admin-link-mobile');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        const homeSection = document.getElementById('home-section');
+        const productsSection = document.getElementById('products-section');
+        const adminSection = document.getElementById('admin-section');
+        
+        const productType = document.getElementById('product-type');
+        const productCategory = document.getElementById('product-category');
+        const productsGrid = document.getElementById('products-grid');
+        
+        const adminLogin = document.getElementById('admin-login');
+        const loginForm = document.getElementById('login-form');
+        const adminDashboard = document.getElementById('admin-dashboard');
+        const logoutBtn = document.getElementById('logout-btn');
+        
+        const addProductTab = document.getElementById('add-product-tab');
+        const deleteProductTab = document.getElementById('delete-product-tab');
+        const addProductForm = document.getElementById('add-product-form');
+        const deleteProductForm = document.getElementById('delete-product-form');
+        
+        const adminProductType = document.getElementById('admin-product-type');
+        const adminProductCategory = document.getElementById('admin-product-category');
+        const newProductForm = document.getElementById('new-product-form');
+        
+        const deleteProductType = document.getElementById('delete-product-type');
+        const deleteProductCategory = document.getElementById('delete-product-category');
+        const deleteProductsList = document.getElementById('delete-products-list');
+        
+        const productModal = document.getElementById('product-modal');
+        const closeModal = document.getElementById('close-modal');
+        const modalProductName = document.getElementById('modal-product-name');
+        const modalProductImage = document.getElementById('modal-product-image');
+        const modalProductType = document.getElementById('modal-product-type');
+        const modalProductCategory = document.getElementById('modal-product-category');
+        const modalProductDescription = document.getElementById('modal-product-description');
+        const modalProductLink = document.getElementById('modal-product-link');
+
+        // Event Listeners
+        homeLink.addEventListener('click', () => showSection('home'));
+        productsLink.addEventListener('click', () => showSection('products'));
+        adminLink.addEventListener('click', () => showSection('admin'));
+        homeLinkMobile.addEventListener('click', () => {
+            showSection('home');
+            mobileMenu.classList.add('hidden');
+        });
+        productsLinkMobile.addEventListener('click', () => {
+            showSection('products');
+            mobileMenu.classList.add('hidden');
+        });
+        adminLinkMobile.addEventListener('click', () => {
+            showSection('admin');
+            mobileMenu.classList.add('hidden');
+        });
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        productType.addEventListener('change', updateProductCategories);
+        productCategory.addEventListener('change', filterProducts);
+        
+        loginForm.addEventListener('submit', handleLogin);
+        logoutBtn.addEventListener('click', handleLogout);
+        
+        addProductTab.addEventListener('click', () => showAdminTab('add'));
+        deleteProductTab.addEventListener('click', () => showAdminTab('delete'));
+        
+        adminProductType.addEventListener('change', updateAdminProductCategories);
+        newProductForm.addEventListener('submit', addNewProduct);
+        
+        deleteProductType.addEventListener('change', updateDeleteProductCategories);
+        deleteProductCategory.addEventListener('change', filterProductsToDelete);
+        
+        closeModal.addEventListener('click', () => {
+            productModal.classList.add('hidden');
+        });
+        
+        // Initialize
+        showSection('home');
+        fetchProducts();
+        
+        // Functions
+        function showSection(section) {
+            homeSection.classList.add('hidden');
+            productsSection.classList.add('hidden');
+            adminSection.classList.add('hidden');
+            
+            if (section === 'home') {
+                homeSection.classList.remove('hidden');
+            } else if (section === 'products') {
+                productsSection.classList.remove('hidden');
+                fetchProducts();
+            } else if (section === 'admin') {
+                adminSection.classList.remove('hidden');
+            }
+        }
+        
+        // Fetch products from API
+        async function fetchProducts() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/products`);
+                if (!response.ok) {
+                    throw new Error('خطا در دریافت محصولات');
+                }
+                const products = await response.json();
+                renderProducts(products);
+            } catch (error) {
+                console.error('Error fetching products:', error);
+                productsGrid.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <i class="fas fa-exclamation-triangle text-4xl text-red-500 mb-3"></i>
+                        <p class="text-red-500">خطا در دریافت محصولات</p>
+                        <p class="text-gray-500 mt-2">${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        function updateProductCategories() {
+            const type = productType.value;
+            productCategory.innerHTML = '<option value="">انتخاب دسته بندی</option>';
+            productCategory.disabled = !type;
+            
+            if (type === 'template') {
+                productCategory.innerHTML += `
+                    <option value="HTML">HTML</option>
+                    <option value="WordPress">WordPress</option>
+                    <option value="Python">Python</option>
+                `;
+            } else if (type === 'windows') {
+                productCategory.innerHTML += `
+                    <option value="HTML">HTML</option>
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                `;
+            } else if (type === 'android') {
+                productCategory.innerHTML += `
+                    <option value="HTML">HTML</option>
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                `;
+            }
+        }
+        
+        function updateAdminProductCategories() {
+            const type = adminProductType.value;
+            adminProductCategory.innerHTML = '<option value="">انتخاب دسته بندی</option>';
+            adminProductCategory.disabled = !type;
+            
+            if (type === 'template') {
+                adminProductCategory.innerHTML += `
+                    <option value="HTML">HTML</option>
+                    <option value="WordPress">WordPress</option>
+                    <option value="Python">Python</option>
+                `;
+            } else if (type === 'windows') {
+                adminProductCategory.innerHTML += `
+                    <option value="HTML">HTML</option>
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                `;
+            } else if (type === 'android') {
+                adminProductCategory.innerHTML += `
+                    <option value="HTML">HTML</option>
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                `;
+            }
+        }
+        
+        function updateDeleteProductCategories() {
+            const type = deleteProductType.value;
+            deleteProductCategory.innerHTML = '<option value="">انتخاب دسته بندی</option>';
+            deleteProductCategory.disabled = !type;
+            
+            if (type === 'template') {
+                deleteProductCategory.innerHTML += `
+                    <option value="HTML">HTML</option>
+                    <option value="WordPress">WordPress</option>
+                    <option value="Python">Python</option>
+                `;
+            } else if (type === 'windows') {
+                deleteProductCategory.innerHTML += `
+                    <option value="HTML">HTML</option>
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                `;
+            } else if (type === 'android') {
+                deleteProductCategory.innerHTML += `
+                    <option value="HTML">HTML</option>
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                `;
+            }
+            
+            filterProductsToDelete();
+        }
+        
+        async function filterProducts() {
+            const type = productType.value;
+            const category = productCategory.value;
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/products`);
+                if (!response.ok) {
+                    throw new Error('خطا در دریافت محصولات');
+                }
+                let products = await response.json();
+                
+                if (type) {
+                    products = products.filter(product => product.type === type);
+                }
+                
+                if (category) {
+                    products = products.filter(product => product.category === category);
+                }
+                
+                renderProducts(products);
+            } catch (error) {
+                console.error('Error filtering products:', error);
+                productsGrid.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <i class="fas fa-exclamation-triangle text-4xl text-red-500 mb-3"></i>
+                        <p class="text-red-500">خطا در فیلتر کردن محصولات</p>
+                        <p class="text-gray-500 mt-2">${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        function renderProducts(productsToRender) {
+            productsGrid.innerHTML = '';
+            
+            if (productsToRender.length === 0) {
+                productsGrid.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <i class="fas fa-box-open text-4xl text-gray-400 mb-3"></i>
+                        <p class="text-gray-500">محصولی یافت نشد</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            productsToRender.slice(0, 8).forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300';
+                productCard.innerHTML = `
+                    <div class="h-40 overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">${product.description}</p>
+                        <button class="view-product-btn w-full bg-blue-100 text-blue-600 py-2 px-4 rounded-lg hover:bg-blue-200 transition duration-200" data-id="${product.id}">
+                            مشاهده کامل
+                        </button>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Add event listeners to view buttons
+            document.querySelectorAll('.view-product-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    showProductModal(productId);
+                });
+            });
+        }
+        
+        async function showProductModal(productId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/products`);
+                if (!response.ok) {
+                    throw new Error('خطا در دریافت محصولات');
+                }
+                const products = await response.json();
+                const product = products.find(p => p.id === productId);
+                
+                if (!product) {
+                    alert('محصول مورد نظر یافت نشد');
+                    return;
+                }
+                
+                modalProductName.textContent = product.name;
+                modalProductImage.src = product.image;
+                modalProductImage.alt = product.name;
+                
+                // Translate type to Persian
+                let typeText = '';
+                if (product.type === 'template') typeText = 'قالب';
+                else if (product.type === 'windows') typeText = 'برنامه ویندوز';
+                else if (product.type === 'android') typeText = 'برنامه اندروید';
+                
+                modalProductType.textContent = typeText;
+                modalProductCategory.textContent = product.category;
+                modalProductDescription.textContent = product.description;
+                modalProductLink.href = product.link;
+                
+                productModal.classList.remove('hidden');
+            } catch (error) {
+                console.error('Error showing product modal:', error);
+                alert('خطا در نمایش جزئیات محصول');
+            }
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'admin6267' && password === '۳۷۱۰۹۱۶۲۶۷') {
+                adminLogin.classList.add('hidden');
+                adminDashboard.classList.remove('hidden');
+                showAdminTab('add');
+            } else {
+                alert('نام کاربری یا رمز عبور اشتباه است');
+            }
+        }
+        
+        function handleLogout() {
+            adminLogin.classList.remove('hidden');
+            adminDashboard.classList.add('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+        
+        function showAdminTab(tab) {
+            addProductForm.classList.add('hidden');
+            deleteProductForm.classList.add('hidden');
+            addProductTab.classList.remove('text-blue-600', 'border-blue-600');
+            addProductTab.classList.add('text-gray-500', 'hover:text-gray-700');
+            deleteProductTab.classList.remove('text-blue-600', 'border-blue-600');
+            deleteProductTab.classList.add('text-gray-500', 'hover:text-gray-700');
+            
+            if (tab === 'add') {
+                addProductForm.classList.remove('hidden');
+                addProductTab.classList.add('text-blue-600', 'border-blue-600');
+                addProductTab.classList.remove('text-gray-500', 'hover:text-gray-700');
+            } else if (tab === 'delete') {
+                deleteProductForm.classList.remove('hidden');
+                deleteProductTab.classList.add('text-blue-600', 'border-blue-600');
+                deleteProductTab.classList.remove('text-gray-500', 'hover:text-gray-700');
+                fetchProductsToDelete();
+            }
+        }
+        
+        async function addNewProduct(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('admin-product-name').value;
+            const type = document.getElementById('admin-product-type').value;
+            const category = document.getElementById('admin-product-category').value;
+            const description = document.getElementById('admin-product-description').value;
+            const image = document.getElementById('admin-product-image').value;
+            const link = document.getElementById('admin-product-link').value;
+            
+            const newProduct = {
+                name,
+                type,
+                category,
+                description,
+                image,
+                link
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/products`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(newProduct)
+                });
+                
+                if (!response.ok) {
+                    throw new Error('خطا در افزودن محصول');
+                }
+                
+                const createdProduct = await response.json();
+                
+                // Reset form
+                newProductForm.reset();
+                adminProductCategory.disabled = true;
+                adminProductCategory.innerHTML = '<option value="">ابتدا نوع محصول را انتخاب کنید</option>';
+                
+                // Show success message
+                alert('محصول با موفقیت اضافه شد');
+                
+                // Refresh products list
+                if (!productsSection.classList.contains('hidden')) {
+                    fetchProducts();
+                }
+                
+                // Refresh delete products list if on that tab
+                if (!deleteProductForm.classList.contains('hidden')) {
+                    fetchProductsToDelete();
+                }
+            } catch (error) {
+                console.error('Error adding product:', error);
+                alert('خطا در افزودن محصول');
+            }
+        }
+        
+        async function fetchProductsToDelete() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/products`);
+                if (!response.ok) {
+                    throw new Error('خطا در دریافت محصولات');
+                }
+                const products = await response.json();
+                filterProductsToDelete(products);
+            } catch (error) {
+                console.error('Error fetching products to delete:', error);
+                deleteProductsList.innerHTML = `
+                    <p class="text-red-500 text-center py-4">خطا در دریافت محصولات</p>
+                `;
+            }
+        }
+        
+        async function filterProductsToDelete(products) {
+            const type = deleteProductType.value;
+            const category = deleteProductCategory.value;
+            
+            try {
+                if (!products) {
+                    const response = await fetch(`${API_BASE_URL}/products`);
+                    if (!response.ok) {
+                        throw new Error('خطا در دریافت محصولات');
+                    }
+                    products = await response.json();
+                }
+                
+                let filteredProducts = [...products];
+                
+                if (type) {
+                    filteredProducts = filteredProducts.filter(product => product.type === type);
+                }
+                
+                if (category) {
+                    filteredProducts = filteredProducts.filter(product => product.category === category);
+                }
+                
+                renderDeleteProductsList(filteredProducts);
+            } catch (error) {
+                console.error('Error filtering products to delete:', error);
+                deleteProductsList.innerHTML = `
+                    <p class="text-red-500 text-center py-4">خطا در فیلتر کردن محصولات</p>
+                `;
+            }
+        }
+        
+        function renderDeleteProductsList(productsToRender) {
+            deleteProductsList.innerHTML = '';
+            
+            if (productsToRender.length === 0) {
+                deleteProductsList.innerHTML = `
+                    <p class="text-gray-500 text-center py-4"> هیچ محصولی برای نمایش وجود ندارد</p>
+                `;
+                return;
+            }
+            
+            productsToRender.forEach(product => {
+                const productItem = document.createElement('div');
+                productItem.className = 'flex justify-between items-center bg-white p-3 rounded-lg shadow-sm';
+                productItem.innerHTML = `
+                    <div>
+                        <h4 class="font-medium">${product.name}</h4>
+                        <p class="text-sm text-gray-500">${product.category} - ${product.type === 'template' ? 'قالب' : product.type === 'windows' ? 'برنامه ویندوز' : 'برنامه اندروید'}</p>
+                    </div>
+                    <button class="delete-product-btn bg-red-100 text-red-600 py-1 px-3 rounded-lg hover:bg-red-200 transition duration-200" data-id="${product.id}">
+                        حذف
+                    </button>
+                `;
+                deleteProductsList.appendChild(productItem);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-product-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    deleteProduct(productId);
+                });
+            });
+        }
+        
+        async function deleteProduct(productId) {
+            if (confirm('آیا از حذف این محصول اطمینان دارید؟')) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/products/${productId}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('خطا در حذف محصول');
+                    }
+                    
+                    // Refresh delete products list
+                    fetchProductsToDelete();
+                    
+                    // If on products section, refresh the view
+                    if (!productsSection.classList.contains('hidden')) {
+                        fetchProducts();
+                    }
+                    
+                    alert('محصول با موفقیت حذف شد');
+                } catch (error) {
+                    console.error('Error deleting product:', error);
+                    alert('خطا در حذف محصول');
+                }
+            }
+        }
+        
+        // Close modal when clicking outside
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) {
+                productModal.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
